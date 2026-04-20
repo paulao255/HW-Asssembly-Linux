@@ -1,7 +1,8 @@
 [BITS 64]                    ; Declare 64 bits code.
-global _start                ; Export _start to linker.
 
 section .text
+global _start                ; Export _start to linker.
+
 _start:
 	mov rax, 1           ; Write.
 	mov rdi, 1           ; Standard Output.
@@ -13,6 +14,5 @@ _start:
 	xor rdi, 0           ; Error code.
 	syscall              ; exit(code).
 
-section .data
-msg:
-	db "Hello, world!\n" ; Message variable.
+section .rodata
+msg: db "Hello, world!", 10  ; Message variable.
